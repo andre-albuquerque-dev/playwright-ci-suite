@@ -1,0 +1,1 @@
+![Playwright Tests](https://github.com/andre-albuquerque-dev/playwright-ci-suite/actions/workflows/playwright.yml/badge.svg)
