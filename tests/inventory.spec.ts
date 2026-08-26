@@ -1,18 +1,32 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/inventoryPage';
+import { users } from '../fixtures/test-users';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test.describe('Inventory', () => {
+  test.beforeEach(async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await loginPage.login(users.standard.username, users.standard.password);
+  });
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
-});
+  test('inventory page lists all 6 products', async ({ page }) => {
+    const inventoryPage = new InventoryPage(page);
+    await expect(await inventoryPage.getItemCount()).toBe(6);
+  });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  test('sorting by price low-to-high reorders items', async ({ page }) => {
+    const inventoryPage = new InventoryPage(page);
+    await inventoryPage.sortBy('lohi');
+    const prices = await page.locator('.inventory_item_price').allTextContents();
+    const numericPrices = prices.map((p) => parseFloat(p.replace('$', '')));
+    const sorted = [...numericPrices].sort((a, b) => a - b);
+    expect(numericPrices).toEqual(sorted);
+  });
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  test('adding an item updates the cart badge', async ({ page }) => {
+    const inventoryPage = new InventoryPage(page);
+    await inventoryPage.addItemToCartByName('Sauce Labs Backpack');
+    await expect(inventoryPage.cartBadge).toHaveText('1');
+  });
 });
