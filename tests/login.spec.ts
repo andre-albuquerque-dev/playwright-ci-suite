@@ -23,4 +23,11 @@ test.describe('Login', () => {
     await loginPage.login(users.standard.username, 'wrong-password');
     await expect(loginPage.errorMessage).toBeVisible();
   });
+
+    test('empty credentials show required-field error', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await loginPage.loginButton.click();
+    await expect(loginPage.errorMessage).toContainText('Username is required');
+  });
 });
