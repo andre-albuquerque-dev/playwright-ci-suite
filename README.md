@@ -11,7 +11,7 @@ End-to-end UI test suite for [saucedemo.com](https://www.saucedemo.com), built w
 - **Cart** — item added/removed, checkout navigation
 - **Checkout** — happy path to confirmation, missing required field validation
 
-13 test cases across 4 feature areas, mixing happy-path and negative scenarios.
+12 test cases across 4 feature areas, mixing happy-path and negative scenarios.
 
 ## Architecture
 
