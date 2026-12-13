@@ -19,17 +19,17 @@ Page Object Model: each page (`pages/`) exposes locators and actions; test specs
 
 ## Running locally
 
-\`\`\`bash
+```bash
 npm install
 npx playwright install
 npx playwright test
-\`\`\`
+```
 
 View the HTML report after a run:
 
-\`\`\`bash
+```bash
 npx playwright show-report
-\`\`\`
+```
 
 ## Design decision
 

@@ -1,12 +1,14 @@
 {
-  "name": "personal-projects",
+  "name": "playwright-ci-suite",
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "End-to-end UI test suite in Playwright + TypeScript with Page Object Model and GitHub Actions CI",
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@types/node": "^26.3.0"
