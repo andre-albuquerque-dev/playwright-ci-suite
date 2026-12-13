@@ -24,8 +24,4 @@ export class InventoryPage {
   async sortBy(option: string) {
     await this.sortDropdown.selectOption(option);
   }
-
-  async getItemCount() {
-    return this.items.count();
-  }
 }

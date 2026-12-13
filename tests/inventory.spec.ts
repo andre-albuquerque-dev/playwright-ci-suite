@@ -12,11 +12,13 @@ test.describe('Inventory', () => {
 
   test('inventory page lists all 6 products', async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
-    await expect(await inventoryPage.getItemCount()).toBe(6);
+    await expect(inventoryPage.items).toHaveCount(6);
   });
 
   test('sorting by price low-to-high reorders items', async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
+    // Wait for the catalog: reading prices from an empty list would pass vacuously.
+    await expect(inventoryPage.items).toHaveCount(6);
     await inventoryPage.sortBy('lohi');
     const prices = await page.locator('.inventory_item_price').allTextContents();
     const numericPrices = prices.map((p) => parseFloat(p.replace('$', '')));
