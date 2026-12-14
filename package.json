@@ -10,7 +10,7 @@
   "license": "ISC",
   "description": "End-to-end UI test suite in Playwright + TypeScript with Page Object Model and GitHub Actions CI",
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.3.0"
   }
 }
